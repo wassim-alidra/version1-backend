@@ -1,0 +1,60 @@
+{% extends "marketplace/base.html" %}
+{% block content %}
+<h1>Buyer Dashboard</h1>
+<div class="box">
+    <h2>1. Create Buyer Profile</h2>
+    <form method="post">{% csrf_token %} {{ profile_form.as_p }}
+        <button type="submit" name="add_profile">Create Profile</button>
+    </form>
+</div>
+<div class="box">
+    <h2>2. Current Market Offers (Add to Cart)</h2>
+    <form method="post">{% csrf_token %} {{ cart_form.as_p }}
+        <button type="submit" name="add_to_cart">Add to Cart</button>
+    </form>
+</div>
+<div class="box">
+    <h2>3. Your Active Carts (Checkout)</h2>
+    {% for cart in carts %}
+    <p>Cart #{{ cart.id }} for {{ cart.buyer.user.username }}</p>
+    <ul>{% for item in cart.items.all %}<li>{{ item.quantity }}x {{ item.farmer_product.product.name }}</li>{% endfor %}
+    </ul>
+    <form method="post">{% csrf_token %}
+        <input type="hidden" name="buyer_id" value="{{ cart.buyer.id }}">
+        <button type="submit" name="checkout_cart">Checkout / Place Order</button>
+    </form>
+    {% empty %} <p>No active carts.</p> {% endfor %}
+</div>
+<div class="box">
+    <h2>4. Your Orders</h2>
+    <ul>{% for order in orders %}
+        <li>Order #{{ order.id }} - Status: {{ order.status }}
+        {% if order.status != 'pending' and order.status != 'rejected' %}
+            (Delivery Status: {{ order.delivery.delivery_status }})
+        {% endif %}
+        </li>
+    {% endfor %}</ul>
+</div>
+
+<div class="box">
+    <h2>Your Notifications</h2>
+    <ul>
+        {% for notif in notifications %}
+        <li style="margin-bottom: 10px;">
+            <strong>[{{ notif.created_at|date:"Y-m-d H:i" }}] {{ notif.title }}</strong> 
+            (To: <em>{{ notif.user.username }}</em>) - 
+            {% if notif.is_read %}<span style="color: green;">Read</span>{% else %}<span style="color: red;">Unread</span>{% endif %}<br>
+            {{ notif.message }}
+            {% if not notif.is_read %}
+            <form method="post" style="display:inline; margin-left: 10px;">{% csrf_token %}
+                <input type="hidden" name="mark_read_id" value="{{ notif.id }}">
+                <button type="submit" style="font-size: 0.8em; padding: 2px 5px;">Mark as Read</button>
+            </form>
+            {% endif %}
+        </li>
+        {% empty %}
+        <li>No notifications found.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

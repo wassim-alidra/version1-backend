@@ -1,0 +1,67 @@
+{% extends "marketplace/base.html" %}
+{% block content %}
+<h1>Transporter Dashboard</h1>
+<div class="box">
+    <h2>1. Create Transporter Profile</h2>
+    <form method="post">{% csrf_token %} {{ profile_form.as_p }}
+        <button type="submit" name="add_profile">Create Profile</button>
+    </form>
+</div>
+<div class="box">
+    <h2>2. Waiting Deliveries</h2>
+    <ul>
+        {% for del in waiting_deliveries %}
+        <li>Delivery #{{ del.id }} for Order #{{ del.order.id }}
+            <form method="post" style="display:inline;">{% csrf_token %}
+                <input type="hidden" name="delivery_id" value="{{ del.id }}">
+                <select name="transporter_id">{% for t in transporters %}<option value="{{ t.id }}">{{ t.user.username
+                        }}</option>{% endfor %}</select>
+                <button type="submit" name="accept_delivery">Accept Mission</button>
+            </form>
+        </li>
+        {% empty %} <li>No waiting deliveries.</li> {% endfor %}
+    </ul>
+</div>
+<div class="box">
+    <h2>3. Manage Your Deliveries</h2>
+    <ul>
+        {% for del in my_deliveries %}
+        <li>Delivery #{{ del.id }} - Current status: {{ del.delivery_status }}
+            <form method="post" style="display:inline;">{% csrf_token %}
+                <input type="hidden" name="delivery_id" value="{{ del.id }}">
+                <select name="new_status">
+                    <option value="in_transit" {% if del.delivery_status == 'in_transit' %}selected{% endif %}>In Transit
+                    </option>
+                    <option value="delivered" {% if del.delivery_status == 'delivered' %}selected{% endif %}>Delivered
+                    </option>
+                    <option value="failed" {% if del.delivery_status == 'failed' %}selected{% endif %}>Failed</option>
+                </select>
+                <button type="submit" name="update_delivery">Update Status</button>
+            </form>
+        </li>
+        {% empty %} <li>No active assigned deliveries.</li> {% endfor %}
+    </ul>
+</div>
+
+<div class="box">
+    <h2>Your Notifications</h2>
+    <ul>
+        {% for notif in notifications %}
+        <li style="margin-bottom: 10px;">
+            <strong>[{{ notif.created_at|date:"Y-m-d H:i" }}] {{ notif.title }}</strong> 
+            (To: <em>{{ notif.user.username }}</em>) - 
+            {% if notif.is_read %}<span style="color: green;">Read</span>{% else %}<span style="color: red;">Unread</span>{% endif %}<br>
+            {{ notif.message }}
+            {% if not notif.is_read %}
+            <form method="post" style="display:inline; margin-left: 10px;">{% csrf_token %}
+                <input type="hidden" name="mark_read_id" value="{{ notif.id }}">
+                <button type="submit" style="font-size: 0.8em; padding: 2px 5px;">Mark as Read</button>
+            </form>
+            {% endif %}
+        </li>
+        {% empty %}
+        <li>No notifications found.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

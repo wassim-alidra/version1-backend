@@ -1,0 +1,68 @@
+{% extends "marketplace/base.html" %}
+{% block content %}
+<h1>Ministry Admin Dashboard</h1>
+<div class="box">
+    <h2>1. Add Category</h2>
+    <form method="post">{% csrf_token %} {{ cat_form.as_p }}
+        <button type="submit" name="add_category">Add Category</button>
+    </form>
+</div>
+<div class="box">
+    <h2>2. Add Official Product</h2>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %} {{ prod_form.as_p }}
+        <button type="submit" name="add_product">Add Product</button>
+    </form>
+</div>
+<div class="box">
+    <h3>Existing Products</h3>
+    <ul>{% for p in products %}<li>{{ p.name }} (Category: {{ p.category.name }})</li>{% endfor %}</ul>
+</div>
+
+<div class="box">
+    <h2>3. Send Notification</h2>
+    <form method="post">{% csrf_token %} {{ notif_form.as_p }}
+        <button type="submit" name="send_notification">Broadcast Notification</button>
+    </form>
+</div>
+
+<div class="box">
+    <h2>4. Review User Complaints</h2>
+    <ul>
+        {% for complaint in complaints %}
+        <li>
+            <strong>#{{ complaint.id }} - {{ complaint.subject }}</strong> 
+            (by <em>{{ complaint.user.username }}</em> on {{ complaint.complaint_date|date:"Y-m-d" }})<br>
+            Status: <strong>{{ complaint.status }}</strong><br>
+            Message: {{ complaint.message }}
+        </li>
+        {% empty %}
+        <li>No complaints found.</li>
+        {% endfor %}
+    </ul>
+    <p style="margin-top: 15px;">
+        <a href="{% url 'ministry_complaints' %}"><strong>Go to Dedicated Complaint Management Page &rarr;</strong></a>
+    </p>
+</div>
+
+<div class="box">
+    <h2>Your Notifications</h2>
+    <ul>
+        {% for notif in notifications %}
+        <li style="margin-bottom: 10px;">
+            <strong>[{{ notif.created_at|date:"Y-m-d H:i" }}] {{ notif.title }}</strong> 
+            (To: <em>{{ notif.user.username }}</em>) - 
+            {% if notif.is_read %}<span style="color: green;">Read</span>{% else %}<span style="color: red;">Unread</span>{% endif %}<br>
+            {{ notif.message }}
+            {% if not notif.is_read %}
+            <form method="post" style="display:inline; margin-left: 10px;">{% csrf_token %}
+                <input type="hidden" name="mark_read_id" value="{{ notif.id }}">
+                <button type="submit" style="font-size: 0.8em; padding: 2px 5px;">Mark as Read</button>
+            </form>
+            {% endif %}
+        </li>
+        {% empty %}
+        <li>No notifications found.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
