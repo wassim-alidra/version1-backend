@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Categories - AgriGov{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Product Categories</h1>
+    <a href="{% url 'admin_category_create' %}" class="btn btn-primary">+ Add New Category</a>
+</div>
+
+<div class="card">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 2px solid #eee; text-align: left;">
+                <th style="padding: 1rem;">ID</th>
+                <th style="padding: 1rem;">Name</th>
+                <th style="padding: 1rem;">Description</th>
+                <th style="padding: 1rem;">Products Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 1rem;">{{ category.id }}</td>
+                <td style="padding: 1rem; font-weight: 600;">{{ category.name }}</td>
+                <td style="padding: 1rem;">{{ category.description|truncatechars:50 }}</td>
+                <td style="padding: 1rem;">{{ category.products.count }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="padding: 2rem; text-align: center; color: #666;">No categories found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'admin_dashboard' %}" style="color: var(--primary); font-weight: 600;">&larr; Back to Dashboard</a>
+</div>
+{% endblock %}

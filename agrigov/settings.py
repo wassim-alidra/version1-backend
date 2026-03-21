@@ -25,8 +25,7 @@ SECRET_KEY = 'django-insecure-bw%f6-3f!r=%y*9%tztf34oi3$(fu6l3)ash+&b11cm2hyle=u
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ["version1-backend-fgjs.onrender.com", "127.0.0.1", "localhost"]
 
 # Application definition
 
@@ -37,14 +36,26 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'marketplace',
+    
+    # Third party
+    'rest_framework',
+    'corsheaders',
+
+    # Local split apps
+    'users',
+    'catalog',
+    'orders',
+    'deliveries',
+    'farms',
+    'communications',
 ]
 
-AUTH_USER_MODEL = 'marketplace.User'
+AUTH_USER_MODEL = 'users.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -57,7 +68,7 @@ ROOT_URLCONF = 'agrigov.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -113,11 +124,26 @@ USE_I18N = True
 
 USE_TZ = True
 
+# Django REST Framework config
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+}
+
+# CORS config
+CORS_ALLOW_ALL_ORIGINS = True # Change to False in production and list exact React domains
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

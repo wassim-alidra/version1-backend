@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Category - AgriGov{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h1>Create New Category</h1>
+    <p style="margin-bottom: 2rem; color: #666;">Define a new classification for agricultural products.</p>
+
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="name">Category Name</label>
+                <input type="text" name="name" id="name" placeholder="e.g. Vegetables, Grains" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea name="description" id="description" rows="4"></textarea>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary">Create Category</button>
+                <a href="{% url 'admin_category_list' %}" class="btn" style="background: #eee;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Transporter Dashboard - AgriGov{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: var(--primary);">Transporter Dashboard</h1>
+    <p>Welcome, {{ user.full_name }}. Find new delivery missions.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card">
+        <h3>Available Missions</h3>
+        <p>View orders ready for pickup and delivery.</p>
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'transporter_mission_board' %}" class="btn btn-primary">Find Missions</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>Current Tasks</h3>
+        <p>Manage your active deliveries and update statuses.</p>
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'transporter_mission_board' %}" class="btn btn-primary">Active Deliveries</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>Mission History</h3>
+        <p>Review your completed deliveries and earnings.</p>
+    </div>
+</div>
+{% endblock %}

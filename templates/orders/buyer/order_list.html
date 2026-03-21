@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders - AgriGov{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>My Orders</h1>
+    <p>Track the status of your purchases and deliveries.</p>
+</div>
+
+{% for order in orders %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+        <div>
+            <h3 style="color: var(--primary);">Order #{{ order.id }}</h3>
+            <p style="font-size: 0.875rem; color: #666;">Placed on: {{ order.order_date|date:"M d, Y H:i" }}</p>
+        </div>
+        <span class="badge 
+            {% if order.status == 'pending' %}badge-warning
+            {% elif order.status == 'accepted' or order.status == 'delivered' %}badge-success
+            {% elif order.status == 'rejected' or order.status == 'cancelled' %}badge-danger
+            {% else %}badge-warning{% endif %}">
+            {{ order.status|upper }}
+        </span>
+    </div>
+
+    <div style="background: #fcfdfc; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem;">
+        {% for item in order.items.all %}
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span>{{ item.quantity }}kg x {{ item.farmer_product.product.name }}</span>
+            <span style="font-weight: 600;">DT {{ item.subtotal }}</span>
+        </div>
+        {% endfor %}
+        <div style="border-top: 1px solid #eee; margin-top: 0.5rem; padding-top: 0.5rem; display: flex; justify-content: space-between; font-weight: 700;">
+            <span>Total Amount</span>
+            <span>DT {{ order.total_amount }}</span>
+        </div>
+    </div>
+
+    {% if order.delivery %}
+    <div style="border-top: 1px solid #eee; padding-top: 1rem;">
+        <h4 style="margin-bottom: 0.5rem;">Delivery Tracking</h4>
+        <p style="font-size: 0.875rem;">Status: <strong>{{ order.delivery.status|upper }}</strong></p>
+        <p style="font-size: 0.875rem;">Transporter: {{ order.delivery.transporter.user.full_name|default:"Assigning soon..." }}</p>
+    </div>
+    {% endif %}
+</div>
+{% empty %}
+<div class="card" style="text-align: center; padding: 4rem;">
+    <p style="color: #666;">You haven't placed any orders yet.</p>
+    <a href="{% url 'marketplace' %}" class="btn btn-primary" style="margin-top: 1rem;">Explore Marketplace</a>
+</div>
+{% endfor %}
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'buyer_dashboard' %}" style="color: var(--primary); font-weight: 600;">&larr; Back to Dashboard</a>
+</div>
+{% endblock %}

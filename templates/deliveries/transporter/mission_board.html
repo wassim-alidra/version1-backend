@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Mission Board - AgriGov{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>Transporter Mission Board</h1>
+    <p>Find available deliveries and manage your active missions.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div style="grid-column: 1 / -1;">
+        <h2 style="color: var(--primary); margin-bottom: 1rem;">Active Missions</h2>
+        {% for delivery in my_missions %}
+        <div class="card" style="border-left: 5px solid var(--accent);">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                <div>
+                    <h3>Order #{{ delivery.order.id }}</h3>
+                    <p style="font-size: 0.875rem; color: #666;">Buyer: {{ delivery.order.buyer.user.full_name }}</p>
+                    <p style="font-size: 0.875rem; color: #666;">Location: {{ delivery.order.buyer.user.address|default:"Not provided" }}</p>
+                </div>
+                <span class="badge badge-warning">{{ delivery.delivery_status|upper }}</span>
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+                {% if delivery.delivery_status == 'assigned' %}
+                <a href="{% url 'transporter_update_status' delivery.id 'in_transit' %}" class="btn btn-primary">Start Delivery (In Transit)</a>
+                {% elif delivery.delivery_status == 'in_transit' %}
+                <a href="{% url 'transporter_update_status' delivery.id 'delivered' %}" class="btn btn-primary" style="background: var(--primary-light);">Mark as Delivered</a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="card" style="text-align: center; color: #666;">
+            You have no active missions. Check available missions below.
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="grid-column: 1 / -1; margin-top: 2rem;">
+        <h2 style="color: var(--primary); margin-bottom: 1rem;">Available Missions</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem;">
+            {% for delivery in available %}
+            <div class="card">
+                <h3>Order #{{ delivery.order.id }}</h3>
+                <p style="margin-bottom: 0.5rem;">Items: {{ delivery.order.items.count }} products</p>
+                <p style="font-size: 0.875rem; color: #666; margin-bottom: 1.5rem;">Destination: {{ delivery.order.buyer.user.address }}</p>
+                <a href="{% url 'transporter_accept_mission' delivery.id %}" class="btn btn-primary" style="width: 100%; text-align: center;">Accept Mission</a>
+            </div>
+            {% empty %}
+            <div class="card" style="grid-column: 1 / -1; text-align: center; color: #666;">
+                No available missions at the moment.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'transporter_dashboard' %}" style="color: var(--primary); font-weight: 600;">&larr; Back to Dashboard</a>
+</div>
+{% endblock %}

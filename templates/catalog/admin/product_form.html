@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Product - AgriGov{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h1>Add Official Product</h1>
+    <p style="margin-bottom: 2rem; color: #666;">Create a new standardized product that farmers can offer.</p>
+
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="name">Product Name</label>
+                <input type="text" name="name" id="name" placeholder="e.g. Organic Tomatoes" required>
+            </div>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select name="category" id="category" required>
+                    <option value="" disabled selected>Select a category</option>
+                    {% for cat in categories %}
+                        <option value="{{ cat.id }}">{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="description">Standard Description</label>
+                <textarea name="description" id="description" rows="4" placeholder="Standard quality requirements..."></textarea>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary">Create Product</button>
+                <a href="{% url 'admin_product_list' %}" class="btn" style="background: #eee;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

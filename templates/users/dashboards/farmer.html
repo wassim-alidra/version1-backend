@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Farmer Dashboard - AgriGov{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: var(--primary);">Farmer Dashboard</h1>
+    <p>Welcome, {{ user.full_name }}. Manage your farm products and sales.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card">
+        <h3>My Offers</h3>
+        <p>Create and manage your specific product offers based on official standards.</p>
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'farmer_product_create' %}" class="btn btn-primary">Add New Offer</a>
+            <a href="{% url 'farmer_product_list' %}" class="btn btn-primary">Manage My Products</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>Incoming Orders</h3>
+        <p>Review and accept/reject orders from buyers.</p>
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'farmer_order_list' %}" class="btn btn-primary">View Orders</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>Farm Stats</h3>
+        <p>Track your earnings and product performance.</p>
+    </div>
+</div>
+{% endblock %}

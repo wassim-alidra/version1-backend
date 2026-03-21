@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Ministry Admin Dashboard - AgriGov{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: var(--primary);">Ministry Admin Dashboard</h1>
+    <p>Welcome, {{ user.full_name }}. Control the national agricultural catalog here.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card">
+        <h3>Catalog Management</h3>
+        <p>Manage official product categories and global product standards.</p>
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'admin_category_list' %}" class="btn btn-primary">Manage Categories</a>
+            <a href="{% url 'admin_product_list' %}" class="btn btn-primary">Official Products</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>Complaints & Feedback</h3>
+        <p>Monitor reports from buyers and disputes between actors.</p>
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'admin_complaint_list' %}" class="btn btn-primary">View Complaints</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>System Statistics</h3>
+        <p>Overview of active farmers, transporters, and total trade volume.</p>
+        <div style="margin-top: 1rem;">
+            <a href="#" class="btn btn-primary" style="background: var(--slate);">View Analytics</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications - AgriGov{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>My Notifications</h1>
+    <p>Stay updated on order status, deliveries, and official announcements.</p>
+</div>
+
+<div class="card">
+    {% for notif in notifications %}
+    <div style="padding: 1.5rem; border-bottom: 1px solid #eee; position: relative; {% if not notif.is_read %}background: #f0f7f0;{% endif %}">
+        <h4 style="color: var(--primary); margin-bottom: 0.25rem;">{{ notif.title }}</h4>
+        <p style="margin-bottom: 0.5rem;">{{ notif.message }}</p>
+        <span style="font-size: 0.75rem; color: #666;">{{ notif.created_at|timesince }} ago</span>
+        {% if not notif.is_read %}
+            <span style="position: absolute; top: 1.5rem; right: 1.5rem; width: 10px; height: 10px; background: var(--primary); border-radius: 50%;"></span>
+        {% endif %}
+    </div>
+    {% empty %}
+    <div style="text-align: center; padding: 4rem;">
+        <p style="color: #666;">You have no notifications yet.</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'dashboard' %}" style="color: var(--primary); font-weight: 600;">&larr; Back to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}My Cart - AgriGov{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>My Shopping Cart</h1>
+</div>
+
+<div class="card">
+    {% if cart.items.exists %}
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+        <thead>
+            <tr style="border-bottom: 2px solid #eee; text-align: left;">
+                <th style="padding: 1rem;">Product</th>
+                <th style="padding: 1rem;">Farmer</th>
+                <th style="padding: 1rem;">Price/kg</th>
+                <th style="padding: 1rem;">Quantity</th>
+                <th style="padding: 1rem;">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart.items.all %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 1rem; font-weight: 600;">{{ item.farmer_product.product.name }}</td>
+                <td style="padding: 1rem;">{{ item.farmer_product.farmer.user.full_name }}</td>
+                <td style="padding: 1rem;">DT {{ item.unit_price }}</td>
+                <td style="padding: 1rem;">{{ item.quantity }} kg</td>
+                <td style="padding: 1rem; font-weight: 700;">DT {% widthratio item.quantity 1 item.unit_price %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="display: flex; justify-content: flex-end; align-items: center; gap: 2rem;">
+        <div style="text-align: right;">
+            <p style="color: #666; margin-bottom: 0.25rem;">Total Amount</p>
+            <h2 style="color: var(--primary);">DT {{ cart.items.all.count }} Item(s)</h2> <!-- Simplified total display if needed -->
+        </div>
+        <a href="{% url 'place_order' %}" class="btn btn-primary" style="padding: 1rem 2.5rem;">Place Order</a>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 4rem;">
+        <p style="color: #666; margin-bottom: 1.5rem;">Your cart is empty.</p>
+        <a href="{% url 'marketplace' %}" class="btn btn-primary">Go to Marketplace</a>
+    </div>
+    {% endif %}
+</div>
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'marketplace' %}" style="color: var(--primary); font-weight: 600;">&larr; Continue Shopping</a>
+</div>
+{% endblock %}

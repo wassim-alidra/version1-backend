@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Buyer Dashboard - AgriGov{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 style="color: var(--primary);">Buyer Dashboard</h1>
+    <p>Welcome, {{ user.full_name }}. Explore fresh products from local farms.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card">
+        <h3>Marketplace</h3>
+        <p>Browse active offers from farmers near you.</p>
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'marketplace' %}" class="btn btn-primary">Start Shopping</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>My Orders</h3>
+        <p>Track your current orders and delivery status.</p>
+        <div style="margin-top: 1rem;">
+            <a href="{% url 'buyer_order_list' %}" class="btn btn-primary">View History</a>
+        </div>
+    </div>
+    <div class="card">
+        <h3>Notifications</h3>
+        <p>Updates on order acceptances and deliveries.</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Offer - AgriGov{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h1>Create Product Offer</h1>
+    <p style="margin-bottom: 2rem; color: #666;">Select a standard product and set your availability and price.</p>
+
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="product">Official Product</label>
+                <select name="product" id="product" required>
+                    <option value="" disabled selected>Select a product to offer</option>
+                    {% for p in official_products %}
+                        <option value="{{ p.id }}">{{ p.name }} ({{ p.category.name }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="quantity">Quantity Available (kg)</label>
+                <input type="number" step="0.01" name="quantity" id="quantity" placeholder="e.g. 100.0" required>
+            </div>
+            <div class="form-group">
+                <label for="price_per_kg">Price per kg (DT)</label>
+                <input type="number" step="0.01" name="price_per_kg" id="price_per_kg" placeholder="e.g. 2.5" required>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary">Publish Offer</button>
+                <a href="{% url 'farmer_product_list' %}" class="btn" style="background: #eee;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

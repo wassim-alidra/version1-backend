@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Incoming Orders - AgriGov{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>Incoming Orders</h1>
+    <p>Manage orders placed by buyers for your products.</p>
+</div>
+
+{% for entry in orders %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: start; border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;">
+        <div>
+            <h3 style="color: var(--primary);">Order #{{ entry.order.id }}</h3>
+            <p style="font-size: 0.875rem; color: #666;">Placed on: {{ entry.order.order_date|date:"M d, Y H:i" }}</p>
+            <p style="font-size: 0.875rem; font-weight: 600;">Buyer: {{ entry.order.buyer.user.full_name }} (@{{ entry.order.buyer.user.username }})</p>
+        </div>
+        <div>
+            <span class="badge 
+                {% if entry.order.status == 'pending' %}badge-warning
+                {% elif entry.order.status == 'accepted' %}badge-success
+                {% elif entry.order.status == 'rejected' %}badge-danger
+                {% else %}badge-success{% endif %}">
+                {{ entry.order.status|upper }}
+            </span>
+        </div>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem;">
+        <thead>
+            <tr style="text-align: left; color: #666; font-size: 0.875rem;">
+                <th style="padding: 0.5rem 0;">Product</th>
+                <th style="padding: 0.5rem 0;">Quantity</th>
+                <th style="padding: 0.5rem 0;">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in entry.items %}
+            <tr>
+                <td style="padding: 0.5rem 0; font-weight: 500;">{{ item.farmer_product.product.name }}</td>
+                <td style="padding: 0.5rem 0;">{{ item.quantity }} kg</td>
+                <td style="padding: 0.5rem 0;">DT {{ item.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if entry.order.status == 'pending' %}
+    <div style="display: flex; gap: 1rem;">
+        <a href="{% url 'farmer_order_update' entry.order.id 'accept' %}" class="btn btn-primary">Accept Order</a>
+        <a href="{% url 'farmer_order_update' entry.order.id 'reject' %}" class="btn btn-primary" style="background: var(--accent);">Reject Order</a>
+    </div>
+    {% endif %}
+</div>
+{% empty %}
+<div class="card" style="text-align: center; padding: 3rem;">
+    <p style="color: #666;">No orders found for your products yet.</p>
+</div>
+{% endfor %}
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'farmer_dashboard' %}" style="color: var(--primary); font-weight: 600;">&larr; Back to Dashboard</a>
+</div>
+{% endblock %}

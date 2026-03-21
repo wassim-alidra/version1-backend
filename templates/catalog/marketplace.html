@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}AgriGov Marketplace{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>Fresh from Local Farms</h1>
+    <p>Direct supply from producers to your table. Certified quality.</p>
+</div>
+
+<div class="dashboard-grid">
+    {% for offer in offers %}
+    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                <span class="badge badge-success">{{ offer.product.category.name }}</span>
+                <span style="font-weight: 700; color: var(--primary); font-size: 1.25rem;">DT {{ offer.price_per_kg }}/kg</span>
+            </div>
+            <h3 style="margin-bottom: 0.5rem;">{{ offer.product.name }}</h3>
+            <p style="font-size: 0.875rem; color: #666; margin-bottom: 1rem;">{{ offer.product.description|truncatechars:100 }}</p>
+            <p style="font-size: 0.875rem; font-weight: 500;">Farmer: {{ offer.farmer.user.full_name }}</p>
+            <p style="font-size: 0.875rem; color: #666;">Available: {{ offer.quantity }} kg</p>
+        </div>
+        <div style="margin-top: 1.5rem;">
+            <a href="{% url 'add_to_cart' offer.id %}" class="btn btn-primary" style="width: 100%; text-align: center;">Add to Cart</a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+        <p style="color: #666;">No products available in the marketplace right now. Check back later!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
